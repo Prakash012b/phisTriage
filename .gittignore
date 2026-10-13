@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset files
+data/*
+!data/README.md
+
+# Trained model files
+artifacts/*
+!artifacts/README.md
+
+# Testing and editor files
+.pytest_cache/
+.coverage
+.vscode/
