@@ -1,6 +1,6 @@
 
-from urllib.parse import urlsplit
-import ipaddress
+from urllib.parse import urlsplit      # to seperate a URL into parts such as hostname, path and query.
+import ipaddress                        #helps identify whether hostname is IP address.
 
 
 def extract_url_features(raw_url):
@@ -8,16 +8,16 @@ def extract_url_features(raw_url):
     # Extract numerical and boolean features from a URL.
     #This function analyses the URL text locally.
     #It does not visit or send requests to the URL.
-    
 
     if not isinstance(raw_url, str):
         raise ValueError("URL must be text.")
 
-    raw_url = raw_url.strip()
+    raw_url = raw_url.strip() # remove spaces around submitted url.
 
     if not raw_url:
         raise ValueError("Please enter a URL.")
 
+    #set a max URL length
     if len(raw_url) > 2048:
         raise ValueError("URL is too long.")
 
@@ -25,6 +25,7 @@ def extract_url_features(raw_url):
     if "://" not in raw_url:
         raw_url = "https://" + raw_url
 
+    #seperate URL into its components.
     try:
         parsed_url = urlsplit(raw_url)
         hostname = parsed_url.hostname
@@ -38,6 +39,7 @@ def extract_url_features(raw_url):
     if not hostname:
         raise ValueError("The URL must contain a hostname.")
 
+    #convert hostname into lowercase and remove a final dot.
     hostname = hostname.lower().rstrip(".")
 
     if not hostname:
@@ -70,6 +72,7 @@ def extract_url_features(raw_url):
 
         "subdomain_count": max(0, len(hostname_parts) - 2),
 
+        #check for internationalised domain labels using punycode
         "has_punycode": int(
             any(part.startswith("xn--") for part in hostname_parts)
         ),

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishTriage - Scan Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+            background:#f4f6f9;
+            color: #222;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .feature {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .feature span:last-child {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            background: #fff4d6;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>PhishTriage Scan Results</h1>
+
+        {% if error %}
+            <h2>Unable to process URL</h2>
+            <p>{{ error }}</p>
+
+        {% else %}
+            <h2>URL analysed</h2>
+            <p>{{ submitted_url }}</p>
+
+            <div class="notice">
+                <strong>Preliminary analysis only.</strong>
+                These features are not a trained phishing prediction.
+            </div>
+
+            <h2>Extracted URL Features</h2>
+
+            {% for name, value in features.items() %}
+                <div class="feature">
+                    <span>{{ name }}</span>
+                    <span>{{ value }}</span>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <a href="/">Return to homepage</a>
+    </div>
+</body>
+</html>
