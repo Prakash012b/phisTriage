@@ -13,11 +13,14 @@
 #imports
 from flask import Flask, render_template, request
 from url_features import extract_url_features
-
+from datetime import datetime
 
 #Create Flask Application
 app = Flask(__name__)
 
+# Temporary storage for previous URL scans.
+# History is cleared when the application restarts.
+scan_history = []
 
 @app.route("/")
 def home():
@@ -37,6 +40,13 @@ def scan():
         # Extract features from the submitted URL.
         # The function analyses the text without visiting the website.
         features = extract_url_features(submitted_url)
+       
+        # Add the successful scan to the history list.
+        scan_history.append({
+            "url": submitted_url,
+            "features": features,
+            "scan_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
 
     
         # Pass the submitted URL and extracted features to the result page.
@@ -56,6 +66,14 @@ def scan():
             features=None
         ), 400
 
+
+# Display the history of previous URL scans
+@app.route("/history")
+def history():
+    return render_template(
+        "history.html",
+        scans=scan_history
+    )
 
 
 if __name__ == "__main__":

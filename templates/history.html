@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - PhishTriage</title>
+</head>
+<body>
+
+    <h1>PhishTriage Scan History</h1>
+
+    <a href="/">Back to Scanner</a>
+
+    {% if scans %}
+        <table border="1" cellpadding="10">
+            <thead>
+                <tr>
+                    <th>Scanned URL</th>
+                    <th>Scan Date and Time</th>
+                    <th>Extracted Features</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for scan in scans %}
+                    <tr>
+                        <td>{{ scan.url }}</td>
+                        <td>{{ scan.scan_time }}</td>
+                        <td>
+                            {% for name, value in scan.features.items() %}
+                                <strong>{{ name }}:</strong> {{ value }}<br>
+                            {% endfor %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No previous scans are available.</p>
+    {% endif %}
+
+</body>
+</html>
