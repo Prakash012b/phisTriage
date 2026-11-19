@@ -2,36 +2,270 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhishTriage | Phishing Awareness</title>
-    <a href="/history">View Scan History</a>
+    <meta name="viewport" content="width=device-width">
+    <title>PhishTriage - Security Scanner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            color: #333;
+            margin: 0;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #2457a6;
+            font-size: 24px;
+        }
+
+        header a {
+            color: #2457a6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 65px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        .description {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .scanner {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 25px;
+            text-align: left;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 12px 22px;
+            cursor: pointer;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .tab.active {
+            color: #2457a6;
+            border-bottom: 3px solid #2457a6;
+            font-weight: bold;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: 1px solid #2457a6;
+            border-color: #2457a6;
+        }
+
+        .analyse-button {
+            background: #2457a6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .analyse-button:hover {
+            background: #194582;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            main {
+                margin-top: 30px;
+            }
+
+            .tab {
+                padding: 12px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <h1>PhishTriage</h1>
-        <p>Understand suspicious links. Make safer decisions.</p>
-    </header>
 
-    <main>
-        <h2>Check a suspicious URL</h2>
-        <p>
-            PhishTriage aims to help you assess suspicious links,
-            understand warning signs, and decide what to do next.
-        </p>
+<header>
+    <h1>PhishTriage</h1>
+    <a href="/history">Scan History</a>
+</header>
 
-        <form action="/scan" method="Post">
-            <label for="url">Paste a URL to analyse:</label>
-            <input
-                type="text"
-                name="url"
-                placeholder="https://example.com"
-                required
-            >
-            <button type="submit">Analyse URL</button>
-        </form>
+<main>
 
-        
-    </main>
+    <h2>Phishing Detection Scanner</h2>
+
+    <p class="description">
+        Analyse suspicious URLs, emails and text messages.
+    </p>
+
+    <div class="scanner">
+
+        <div class="tabs">
+            <button type="button" class="tab active"
+                onclick="showForm('url', this)">
+                URL
+            </button>
+
+            <button type="button" class="tab"
+                onclick="showForm('email', this)">
+                Email
+            </button>
+
+            <button type="button" class="tab"
+                onclick="showForm('text', this)">
+                Text
+            </button>
+        </div>
+
+        <!-- URL scanner -->
+        <div id="url" class="form-panel active">
+            <form action="/scan" method="POST">
+                <label for="url-input">Enter URL to analyse</label>
+
+                <input
+                    type="text"
+                    id="url-input"
+                    name="url"
+                    placeholder="https://example.com"
+                    required
+                >
+
+                <button type="submit" class="analyse-button">
+                    Analyse
+                </button>
+            </form>
+        </div>
+
+        <!-- Email scanner -->
+        <div id="email" class="form-panel">
+            <form action="/scan" method="POST">
+                <label for="email-input">Paste email content</label>
+
+                <textarea
+                    id="email-input"
+                    name="email"
+                    placeholder="Paste email content here..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="analyse-button">
+                    Analyse
+                </button>
+            </form>
+        </div>
+
+        <!-- Text scanner -->
+        <div id="text" class="form-panel">
+            <form action="/scan" method="POST">
+                <label for="text-input">Paste text message</label>
+
+                <textarea
+                    id="text-input"
+                    name="text"
+                    placeholder="Paste SMS or text message here..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="analyse-button">
+                    Analyse
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        PhishTriage - Phishing Awareness and Detection
+    </footer>
+
+</main>
+
+<script>
+    function showForm(formId, button) {
+
+        document.querySelectorAll(".form-panel").forEach(form => {
+            form.classList.remove("active");
+        });
+
+        document.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        document.getElementById(formId).classList.add("active");
+        button.classList.add("active");
+    }
+</script>
 
 </body>
+</html>
 </html>
