@@ -3,77 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PhishTriage - Scan Results</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 20px;
-            background:#f4f6f9;
-            color: #222;
-        }
 
-        .container {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
+    <title>Scan Results - PhishTriage</title>
 
-        .feature {
-            display: flex;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
-        }
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 
-        .feature span:last-child {
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .notice {
-            background: #fff4d6;
-            padding: 12px;
-            border-radius: 6px;
-        }
-
-        a {
-            display: inline-block;
-            margin-top: 20px;
-        }
-    </style>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='result.css') }}">
 </head>
 
 <body>
-    <div class="container">
-        <h1>PhishTriage Scan Results</h1>
+
+<header>
+    <h1>PhishTriage</h1>
+    <a href="/">Back to Scanner</a>
+</header>
+
+<main>
+
+    <div class="result-container">
+
+        <h2>Scan Results</h2>
 
         {% if error %}
-            <h2>Unable to process URL</h2>
-            <p>{{ error }}</p>
+
+            <div class="notice error">
+                <h3>Unable to process URL</h3>
+                <p>{{ error }}</p>
+            </div>
 
         {% else %}
-            <h2>URL analysed</h2>
-            <p>{{ submitted_url }}</p>
+
+            <h3>URL Analysed</h3>
+
+            <div class="submitted-url">
+                {{ submitted_url }}
+            </div>
 
             <div class="notice">
                 <strong>Preliminary analysis only.</strong>
-                These features are not a trained phishing prediction.
+                These extracted features are not a trained phishing prediction.
             </div>
 
-            <h2>Extracted URL Features</h2>
+            <h3>Extracted URL Features</h3>
 
-            {% for name, value in features.items() %}
-                <div class="feature">
-                    <span>{{ name }}</span>
-                    <span>{{ value }}</span>
-                </div>
-            {% endfor %}
+            <div class="features-list">
+
+                {% for name, value in features.items() %}
+                    <div class="feature">
+                        <span>{{ name }}</span>
+                        <strong>{{ value }}</strong>
+                    </div>
+                {% endfor %}
+
+            </div>
+
         {% endif %}
 
-        <a href="/">Return to homepage</a>
+        <div class="result-links">
+            <a href="/">Scan Another URL</a>
+            <a href="/history">View Scan History</a>
+        </div>
+
     </div>
+
+</main>
+
 </body>
 </html>

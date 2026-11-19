@@ -1,0 +1,144 @@
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f6f8;
+            color: #333;
+            margin: 0;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #2457a6;
+            font-size: 24px;
+        }
+
+        header a {
+            color: #2457a6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 65px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        .description {
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .scanner {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 25px;
+            text-align: left;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 12px 22px;
+            cursor: pointer;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .tab.active {
+            color: #2457a6;
+            border-bottom: 3px solid #2457a6;
+            font-weight: bold;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: 1px solid #2457a6;
+            border-color: #2457a6;
+        }
+
+        .analyse-button {
+            background: #2457a6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .analyse-button:hover {
+            background: #194582;
+        }
+
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            main {
+                margin-top: 30px;
+            }
+
+            .tab {
+                padding: 12px;
+            }
+        }
