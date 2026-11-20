@@ -1,0 +1,83 @@
+/* Scan history page */
+
+.history-container {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 25px;
+}
+
+.history-container h2 {
+    color: #2457a6;
+    margin-top: 0;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: #f1f3f6;
+    color: #333;
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+.url-cell {
+    overflow-wrap: anywhere;
+    min-width: 160px;
+}
+
+.history-features {
+    line-height: 1.8;
+    min-width: 180px;
+}
+
+.empty-history {
+    background: #f5f6f8;
+    padding: 25px;
+    text-align: center;
+    color: #777;
+}
+
+.empty-history a {
+    color: #2457a6;
+    text-decoration: none;
+}
+
+.empty-history a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .history-container {
+        padding: 15px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 9px;
+    }
+}
