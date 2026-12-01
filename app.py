@@ -8,6 +8,7 @@
 #
 # To run the app in docker run  "docker compose up --build "
 # To start again run "docker compose up"
+# To run the preparation script "python prepare_url_dataset.py"
 
 
 #imports

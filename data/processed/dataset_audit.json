@@ -1,0 +1,14 @@
+{
+    "original_rows": 101219,
+    "missing_url_rows": 0,
+    "missing_label_rows": 1,
+    "invalid_label_rows": 0,
+    "duplicate_rows_removed": 346,
+    "conflicting_url_groups": 0,
+    "unique_records_before_feature_extraction": 100872,
+    "feature_rejected_rows": 1,
+    "prepared_rows": 100871,
+    "phishing_rows": 63491,
+    "legitimate_rows": 37380,
+    "rejected_rows_total": 348
+}
