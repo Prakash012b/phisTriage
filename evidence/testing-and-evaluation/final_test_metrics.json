@@ -1,0 +1,11 @@
+{
+    "Selected model": "Random Forest",
+    "Test accuracy": 0.9970920626528319,
+    "Test phishing precision": 0.9980037823072074,
+    "Test phishing recall": 0.99737505249895,
+    "Test phishing F1": 0.997689318348913,
+    "Training rows": 85740,
+    "Validation rows": 15131,
+    "Test rows": 15131,
+    "Feature count": 12
+}
