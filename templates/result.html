@@ -42,8 +42,22 @@
             </div>
 
             <div class="notice">
-                <strong>Preliminary analysis only.</strong>
-                These extracted features are not a trained phishing prediction.
+                <h3>Machine Learning Prediction</h3>
+
+                <strong>{{ prediction }}</strong>
+
+                {% if prediction == "Phishing" %}
+                    <p>
+                        The ML model Random Forest identified characteristics
+                        associated with phishing URLs. Avoid opening the link
+                        unless you can independently verify it.
+                    </p>
+                {% else %}
+                    <p>
+                        The ML model classified this URL as legitimate.
+                        This does not guarantee that the website is safe.
+                    </p>
+                {% endif %}
             </div>
 
             <h3>Extracted URL Features</h3>

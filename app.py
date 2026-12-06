@@ -15,9 +15,36 @@
 from flask import Flask, render_template, request
 from url_features import extract_url_features
 from datetime import datetime
+from pathlib import Path
+import joblib
+import pandas as pd
 
 #Create Flask Application
 app = Flask(__name__)
+
+
+# Location of the trained Random Forest model.
+MODEL_PATH = Path(__file__).resolve().parent / "artifacts" / "phishtriage_model.joblib"
+
+# Load the trained model when Flask starts.
+model = joblib.load(MODEL_PATH)
+
+# Feature names and order must match the training script.
+FEATURE_COLUMNS = [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "has_ip_address",
+    "uses_https",
+    "has_at_symbol",
+    "subdomain_count",
+    "has_punycode"
+]
+
 
 # Temporary storage for previous URL scans.
 # History is cleared when the application restarts.
@@ -41,10 +68,23 @@ def scan():
         # Extract features from the submitted URL.
         # The function analyses the text without visiting the website.
         features = extract_url_features(submitted_url)
+
+        # Convert extracted features into a DataFrame for the ML model.
+        input_data = pd.DataFrame([features], columns=FEATURE_COLUMNS)
+
+        # Predict the URL classification.
+        prediction = model.predict(input_data)[0]
+
+        # Convert the numerical prediction into a readable result.
+        if prediction == 0:
+            prediction_label = "Phishing"
+        else:
+            prediction_label = "Legitimate"
        
         # Add the successful scan to the history list.
         scan_history.append({
             "url": submitted_url,
+            "prediction": prediction_label,
             "features": features,
             "scan_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         })
@@ -54,7 +94,8 @@ def scan():
         return render_template(
             "result.html",
             submitted_url=submitted_url,
-            features=features
+            features=features,
+            prediction=prediction_label
         )
 
     except ValueError as error:

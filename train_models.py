@@ -36,9 +36,7 @@ from sklearn.metrics import (
 )
 
 
-# --------------------------------------------------
-# 1. Define project paths
-# --------------------------------------------------
+# 1.  project paths
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -61,12 +59,10 @@ ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 
-# --------------------------------------------------
-# 2. Define the model input features
-# --------------------------------------------------
+# 2.  model input features
 
 # These are the same features used by url_features.py.
-# URL and ClassName are deliberately excluded.
+# URL and ClassName are  excluded.
 
 FEATURE_COLUMNS = [
     "url_length",
@@ -86,9 +82,7 @@ FEATURE_COLUMNS = [
 TARGET_COLUMN = "ClassLabel"
 
 
-# --------------------------------------------------
 # 3. Load and validate the prepared dataset
-# --------------------------------------------------
 
 print("Loading prepared dataset...")
 
@@ -145,9 +139,7 @@ print(f"Phishing rows: {(y == 0).sum()}")
 print(f"Legitimate rows: {(y == 1).sum()}")
 
 
-# --------------------------------------------------
 # 4. Split the dataset
-# --------------------------------------------------
 
 # First, reserve 15% for the final test set.
 # Stratify keeps the class proportions similar.
@@ -182,9 +174,7 @@ print(f"Validation rows: {len(X_validation)}")
 print(f"Test rows: {len(X_test)}")
 
 
-# --------------------------------------------------
 # 5. Create the models
-# --------------------------------------------------
 
 models = {
     "Logistic Regression": Pipeline([
@@ -216,9 +206,7 @@ models = {
 }
 
 
-# --------------------------------------------------
 # 6. Train and compare models on validation data
-# --------------------------------------------------
 
 validation_results = []
 
@@ -288,9 +276,7 @@ print("\nValidation model comparison:")
 print(validation_results_df.to_string(index=False))
 
 
-# --------------------------------------------------
 # 7. Select the best model
-# --------------------------------------------------
 
 # Select the model with the highest validation
 # phishing F1-score.
@@ -300,9 +286,7 @@ best_model_name = validation_results_df.iloc[0]["Model"]
 print(f"\nSelected model: {best_model_name}")
 
 
-# --------------------------------------------------
 # 8. Retrain the selected model
-# --------------------------------------------------
 
 # Combine training and validation data.
 # The test set remains untouched until final evaluation.
@@ -323,9 +307,7 @@ best_model.fit(
 )
 
 
-# --------------------------------------------------
 # 9. Evaluate on the final test dataset
-# --------------------------------------------------
 
 print("\nEvaluating selected model on test data...")
 
