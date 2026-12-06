@@ -5,4 +5,10 @@ __pycache__
 .env
 *.db
 data/
-artifacts/
+
+# Exclude unnecessary model artifacts
+artifacts/*
+
+# Include the trained model and model information
+!artifacts/phishtriage_model.joblib
+!artifacts/model_information.json

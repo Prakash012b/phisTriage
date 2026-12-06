@@ -27,7 +27,7 @@
         <h2>Scan History</h2>
 
         <p class="description">
-            View your previously scanned URLs and extracted features.
+            View your previously scanned URLs, ML predictions and extracted features.
         </p>
 
         {% if scans %}
@@ -37,6 +37,7 @@
                     <thead>
                         <tr>
                             <th>Scanned URL</th>
+                            <th>ML Prediction</th>
                             <th>Scan Date and Time</th>
                             <th>Extracted Features</th>
                         </tr>
@@ -47,6 +48,21 @@
                             <tr>
                                 <td class="url-cell">
                                     {{ scan.url }}
+                                </td>
+
+                                <!-- Display the machine learning prediction -->
+                                <td>
+                                    {% if scan.prediction == "Phishing" %}
+                                        <span class="prediction-phishing">
+                                            Phishing
+                                        </span>
+                                    {% elif scan.prediction == "Legitimate" %}
+                                        <span class="prediction-legitimate">
+                                            Legitimate
+                                        </span>
+                                    {% else %}
+                                        Not available
+                                    {% endif %}
                                 </td>
 
                                 <td>

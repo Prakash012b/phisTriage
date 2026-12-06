@@ -68,6 +68,22 @@ td {
     text-decoration: underline;
 }
 
+
+
+/* Phishing prediction */
+.prediction-phishing {
+    color: red;
+    font-weight: bold;
+}
+
+/* Legitimate prediction */
+.prediction-legitimate {
+    color: green;
+    font-weight: bold;
+}
+
+
+
 @media (max-width: 600px) {
     .history-container {
         padding: 15px;
