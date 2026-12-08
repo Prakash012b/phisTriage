@@ -5,6 +5,10 @@
 # py -m venv .venv (create virtual environment)
 # .\.venv\Scripts\Activate.ps1 (To Activate in powershell )
 # python -m pip install -r requirements.txt (install listed  packages)
+
+# shap to explain model behaviour
+#python -m pip install shap  
+
 #
 # To run the app in docker run  "docker compose up --build "
 # To start again run "docker compose up"
@@ -14,6 +18,7 @@
 #imports
 from flask import Flask, render_template, request
 from url_features import extract_url_features
+from explain_prediction import create_explainer, explain_prediction
 from datetime import datetime
 from pathlib import Path
 import joblib
@@ -28,6 +33,9 @@ MODEL_PATH = Path(__file__).resolve().parent / "artifacts" / "phishtriage_model.
 
 # Load the trained model when Flask starts.
 model = joblib.load(MODEL_PATH)
+
+# Initialise the SHAP explainer when Flask starts.
+explainer = create_explainer(model)
 
 # Feature names and order must match the training script.
 FEATURE_COLUMNS = [
@@ -80,6 +88,20 @@ def scan():
             prediction_label = "Phishing"
         else:
             prediction_label = "Legitimate"
+
+
+        # Generate explanations for the ML prediction.
+        try:
+            explanations = explain_prediction(
+                explainer,
+                model,
+                input_data
+            )
+
+        except Exception:
+            # Keep URL classification working if explanation fails.
+            app.logger.exception("Prediction explanation failed")
+            explanations = []
        
         # Add the successful scan to the history list.
         scan_history.append({
@@ -95,7 +117,8 @@ def scan():
             "result.html",
             submitted_url=submitted_url,
             features=features,
-            prediction=prediction_label
+            prediction=prediction_label,
+            explanations=explanations
         )
 
     except ValueError as error:

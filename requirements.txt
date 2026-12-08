@@ -2,3 +2,4 @@
 scikit-learn>=1.5,<2.0
 pandas
 joblib
+shap

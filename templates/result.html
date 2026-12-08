@@ -60,6 +60,66 @@
                 {% endif %}
             </div>
 
+
+            <!-- Individual machine learning explanations -->
+            <div class="explanation-container">
+
+                <h3>Why This Prediction?</h3>
+
+                <p>
+                    The following URL characteristics had the greatest
+                    influence on the machine learning prediction.
+                </p>
+
+                {% if explanations %}
+
+                    {% for explanation in explanations %}
+
+                        <div class="explanation-item">
+
+                            <strong>
+                                {{ explanation.feature }}
+                            </strong>
+
+                            <p>
+                                {{ explanation.message }}
+                            </p>
+
+                            {% if explanation.direction == "Phishing" %}
+
+                                <span class="prediction-phishing">
+                                    Supports phishing
+                                </span>
+
+                            {% else %}
+
+                                <span class="prediction-legitimate">
+                                    Supports legitimate
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>
+                        Individual prediction explanations are currently
+                        unavailable.
+                    </p>
+
+                {% endif %}
+
+                <p class="explanation-note">
+                    These explanations describe the model's decision
+                    and do not guarantee that a website is safe or malicious.
+                </p>
+
+            </div>
+
+
             <h3>Extracted URL Features</h3>
 
             <div class="features-list">

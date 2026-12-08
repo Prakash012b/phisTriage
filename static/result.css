@@ -43,11 +43,12 @@
 }
 
 .feature {
+    color: #a66524;
     display: flex;
     justify-content: space-between;
     gap: 20px;
     padding: 12px 5px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #361e1e;
     font-size: 14px;
 }
 
@@ -82,4 +83,44 @@
     .feature strong {
         text-align: left;
     }
+}
+
+
+/* Prediction explanation section */
+.explanation-container {
+    margin-top: 20px;
+    padding: 15px;
+    background: #aeb1b7;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Individual feature explanation */
+.explanation-item {
+    background: white;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.explanation-item p {
+    margin: 8px 0;
+}
+
+/* Classification colours */
+.prediction-phishing {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.prediction-legitimate {
+    color: #15803d;
+    font-weight: bold;
+}
+
+/* Explanation disclaimer */
+.explanation-note {
+    font-size: 13px;
+    color: #666;
 }
