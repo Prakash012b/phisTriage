@@ -124,3 +124,57 @@
     font-size: 13px;
     color: #666;
 }
+
+
+
+
+/* Safety guidance section */
+.guidance-container {
+    background: #f5f7fa;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.guidance-container li {
+    margin-bottom: 10px;
+}
+
+.guidance-note {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Recovery assistance section */
+.recovery-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+.recovery-container label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.recovery-container fieldset {
+    border: none;
+    padding: 0;
+}
+
+.coming-soon {
+    color: #666;
+    font-weight: bold;
+}
+
+.recovery-container button:disabled {
+    background: #ddd;
+    color: #666;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: not-allowed;
+}

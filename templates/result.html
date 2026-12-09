@@ -119,6 +119,85 @@
 
             </div>
 
+            <!-- Safety guidance available to all users -->
+            <div class="guidance-container">
+
+                <h3>What Should You Do?</h3>
+
+                <ul>
+                    {% for advice in guidance %}
+                        <li>{{ advice }}</li>
+                    {% endfor %}
+                </ul>
+
+                <p class="guidance-note">
+                    PhishTriage provides advisory information.
+                    Always verify suspicious links independently.
+                </p>
+
+            </div>
+
+
+            <!-- Recovery assistance for authenticated users -->
+            {% if session.get("user_id") and prediction == "Phishing" %}
+
+            <div class="recovery-container">
+
+                <h3>Recovery Assistance</h3>
+
+                <p>
+                    Select the situation that best describes
+                    your interaction with the suspicious link.
+                </p>
+
+                <p class="coming-soon">
+                    Coming Soon - Under Development
+                </p>
+
+                <fieldset disabled>
+
+                    <legend>Your situation</legend>
+
+                    <label>
+                        <input type="radio" name="recovery"
+                            value="not_clicked">
+                        I have not clicked the link
+                    </label>
+
+                    <label>
+                        <input type="radio" name="recovery"
+                            value="clicked">
+                        I clicked the link
+                    </label>
+
+                    <label>
+                        <input type="radio" name="recovery"
+                            value="credentials">
+                        I entered my login details
+                    </label>
+
+                    <label>
+                        <input type="radio" name="recovery"
+                            value="banking">
+                        I provided banking or payment details
+                    </label>
+
+                    <label>
+                        <input type="radio" name="recovery"
+                            value="download">
+                        I downloaded a file
+                    </label>
+
+                    <button type="button" disabled>
+                        Get Recovery Guidance
+                    </button>
+
+                </fieldset>
+
+            </div>
+
+            {% endif %}
+
 
             <h3>Extracted URL Features</h3>
 

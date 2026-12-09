@@ -19,6 +19,7 @@
 from flask import Flask, render_template, request
 from url_features import extract_url_features
 from explain_prediction import create_explainer, explain_prediction
+from safety_guidance import get_safety_guidance
 from datetime import datetime
 from pathlib import Path
 import joblib
@@ -89,6 +90,8 @@ def scan():
         else:
             prediction_label = "Legitimate"
 
+        # Generate safety advice based on the classification.
+        guidance = get_safety_guidance(prediction_label)
 
         # Generate explanations for the ML prediction.
         try:
@@ -118,7 +121,8 @@ def scan():
             submitted_url=submitted_url,
             features=features,
             prediction=prediction_label,
-            explanations=explanations
+            explanations=explanations,
+            guidance=guidance
         )
 
     except ValueError as error:
