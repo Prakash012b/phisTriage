@@ -1,85 +1,95 @@
-/* Scan history page */
+/* History page */
 
 .history-container {
-    background: white;
-    border: 1px solid #ddd;
-    padding: 25px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
 }
 
-.history-container h2 {
-    color: #2457a6;
-    margin-top: 0;
-}
+/* History table */
 
-.description {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.table-wrapper {
-    width: 100%;
+.table-container {
     overflow-x: auto;
 }
 
-table {
+.history-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    background: white;
 }
 
-th {
-    background: #f1f3f6;
-    color: #333;
+.history-table th,
+.history-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
     text-align: left;
-    padding: 13px;
-    border-bottom: 1px solid #ddd;
 }
 
-td {
-    padding: 13px;
-    border-bottom: 1px solid #eee;
-    vertical-align: top;
+.history-table th {
+    background: #20364d;
+    color: white;
 }
 
-.url-cell {
+.history-url {
     overflow-wrap: anywhere;
-    min-width: 160px;
+    min-width: 150px;
 }
 
-.history-features {
-    line-height: 1.8;
-    min-width: 180px;
+/* Classification results */
+
+.prediction {
+    font-weight: bold;
 }
+
+.prediction.phishing {
+    color: #b83d3d;
+}
+
+.prediction.legitimate {
+    color: #218739;
+}
+
+/* Extracted features */
+
+.history-table summary {
+    cursor: pointer;
+    color: #244b70;
+}
+
+.history-table ul {
+    padding-left: 20px;
+    font-size: 13px;
+}
+
+/* Empty history */
 
 .empty-history {
-    background: #f5f6f8;
+    background: white;
     padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
     text-align: center;
-    color: #777;
 }
 
-.empty-history a {
-    color: #2457a6;
+.history-notice {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Navigation button */
+
+.history-links {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.history-links a {
+    display: inline-block;
+    background: #20364d;
+    color: white;
+    padding: 10px 20px;
     text-decoration: none;
-}
-
-.empty-history a:hover {
-    text-decoration: underline;
-}
-
-
-
-/* Phishing prediction */
-.prediction-phishing {
-    color: red;
-    font-weight: bold;
-}
-
-/* Legitimate prediction */
-.prediction-legitimate {
-    color: green;
-    font-weight: bold;
+    border-radius: 5px;
 }
 
 

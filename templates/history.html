@@ -15,88 +15,156 @@
 
 <body>
 
-<header>
-    <h1>PhishTriage</h1>
-    <a href="/">Back to Scanner</a>
-</header>
+ <!-- Navigation bar -->
+    <nav class="navbar">
 
-<main>
+        <a href="{{ url_for('home') }}" class="brand">
+            PhishTriage
+        </a>
 
-    <div class="history-container">
+        <div class="nav-links">
 
-        <h2>Scan History</h2>
+            <a href="{{ url_for('home') }}">Home</a>
 
-        <p class="description">
-            View your previously scanned URLs, ML predictions and extracted features.
+            <span class="welcome-user">
+                Welcome, {{ session.get("full_name") }}
+            </span>
+
+            <form action="{{ url_for('logout') }}"
+                  method="POST"
+                  class="logout-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </nav>
+
+<main class="history-container">
+
+        <h2>Personal Scan History</h2>
+
+        <p>
+            View your previously analysed URLs and
+            their classification results.
+        </p>
+
+        <p>
+            Total scans: <strong>{{ scans|length }}</strong>
         </p>
 
         {% if scans %}
 
-            <div class="table-wrapper">
-                <table>
+            <div class="table-container">
+
+                <table class="history-table">
+
                     <thead>
                         <tr>
-                            <th>Scanned URL</th>
-                            <th>ML Prediction</th>
-                            <th>Scan Date and Time</th>
-                            <th>Extracted Features</th>
+                            <th>Website</th>
+                            <th>Classification</th>
+                            <th>Scan Date</th>
+                            <th>Features</th>
                         </tr>
                     </thead>
 
                     <tbody>
+
                         {% for scan in scans %}
+
                             <tr>
-                                <td class="url-cell">
+
+                                <td class="history-url">
                                     {{ scan.url }}
                                 </td>
 
-                                <!-- Display the machine learning prediction -->
                                 <td>
-                                    {% if scan.prediction == "Phishing" %}
-                                        <span class="prediction-phishing">
-                                            Phishing
-                                        </span>
-                                    {% elif scan.prediction == "Legitimate" %}
-                                        <span class="prediction-legitimate">
-                                            Legitimate
-                                        </span>
-                                    {% else %}
-                                        Not available
-                                    {% endif %}
+
+                                    <span class="prediction
+                                        {{ scan.prediction|lower }}">
+
+                                        {{ scan.prediction }}
+
+                                    </span>
+
                                 </td>
 
-                                <td>
-                                    {{ scan.scan_time }}
-                                </td>
+                                <td>{{ scan.scan_time }}</td>
 
                                 <td>
-                                    <div class="history-features">
-                                        {% for name, value in scan.features.items() %}
-                                            <div>
-                                                <strong>{{ name }}:</strong>
-                                                {{ value }}
-                                            </div>
-                                        {% endfor %}
-                                    </div>
+
+                                    <details>
+
+                                        <summary>
+                                            View Features
+                                        </summary>
+
+                                        <ul>
+
+                                            {% for name, value
+                                                in scan.features.items() %}
+
+                                                <li>
+                                                    {{ name|replace('_', ' ') }}:
+                                                    {{ value }}
+                                                </li>
+
+                                            {% endfor %}
+
+                                        </ul>
+
+                                    </details>
+
                                 </td>
+
                             </tr>
+
                         {% endfor %}
+
                     </tbody>
+
                 </table>
+
             </div>
 
         {% else %}
 
             <div class="empty-history">
-                <p>No previous scans are available.</p>
-                <a href="/">Go to Scanner</a>
+
+                <h3>No scan history available</h3>
+
+                <p>
+                    Your URL scans will appear here
+                    after you analyse a URL.
+                </p>
+
             </div>
 
         {% endif %}
 
-    </div>
+        <p class="history-notice">
+            For privacy, only the website origin is stored.
+            Extracted features describe the original scanned URL.
+        </p>
 
-</main>
+        <div class="history-links">
+
+            <a href="{{ url_for('home') }}">
+                Scan Another URL
+            </a>
+
+        </div>
+
+    </main>
+
 
 </body>
 </html>

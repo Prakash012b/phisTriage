@@ -25,6 +25,7 @@ from pathlib import Path
 from database import get_db_connection
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_wtf.csrf import CSRFProtect
+from urllib.parse import urlsplit, urlunsplit
 
 
 import joblib
@@ -32,6 +33,8 @@ import pandas as pd
 import os
 import re
 import mysql.connector
+import json
+
 
 #Create Flask Application
 app = Flask(__name__)
@@ -271,6 +274,74 @@ def logout():
 
     return redirect(url_for("home"))
 
+
+
+# Save scan results for authenticated users only.
+def save_scan_history(user_id, url, prediction, features):
+
+    connection = None
+    cursor = None
+
+    try:
+
+        # Remove potentially sensitive URL information
+        # before saving the address in the database.
+        parsed_url = urlsplit(
+            url if "://" in url else "https://" + url
+        )
+
+        safe_url = urlunsplit((
+            parsed_url.scheme,
+            parsed_url.netloc.rsplit("@", 1)[-1],
+            "",
+            "",
+            ""
+        ))
+
+        # Convert extracted features into JSON.
+        features_json = json.dumps(features)
+
+        # Connect to MySQL.
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        # Insert the scan under the authenticated user's ID.
+        cursor.execute(
+            """
+            INSERT INTO scan_history
+                (user_id, url, prediction, features_json)
+            VALUES (%s, %s, %s, %s)
+            """,
+            (
+                user_id,
+                safe_url,
+                prediction,
+                features_json
+            )
+        )
+
+        connection.commit()
+
+        return True
+
+    except (mysql.connector.Error, ValueError, TypeError):
+
+        if connection is not None:
+            connection.rollback()
+
+        app.logger.exception("Unable to save scan history")
+
+        return False
+
+    finally:
+
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None:
+            connection.close()
+
+
 # URL scanning route.
 # This route accepts information submitted using a POST form.
 @app.route("/scan", methods=["POST"])
@@ -313,14 +384,21 @@ def scan():
             app.logger.exception("Prediction explanation failed")
             explanations = []
        
-        # Add the successful scan to the history list.
-        scan_history = []
-        #scan_history.append({
-         #   "url": submitted_url,
-          #  "prediction": prediction_label,
-           # "features": features,
-            #"scan_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        #})
+        # Save scan history only for logged-in users.
+        if session.get("user_id"):
+
+            saved = save_scan_history(
+                session["user_id"],
+                submitted_url,
+                prediction_label,
+                features
+            )
+
+            if not saved:
+                flash(
+                    "Scan completed, but history could not be saved.",
+                    "error"
+                )
 
     
         # Pass the submitted URL and extracted features to the result page.
@@ -344,16 +422,73 @@ def scan():
         ), 400
 
 
-# Display the history of previous URL scans
+# Display personal scan history.
 @app.route("/history")
 def history():
 
-    flash(
-        "Personal scan history is coming soon.",
-        "error"
-    )
+    # Prevent guests from accessing scan history.
+    if not session.get("user_id"):
 
-    return redirect(url_for("home"))
+        flash(
+            "Please log in to view your scan history.",
+            "error"
+        )
+
+        return redirect(url_for("login"))
+
+    connection = None
+    cursor = None
+
+    try:
+
+        connection = get_db_connection()
+
+        cursor = connection.cursor(dictionary=True)
+
+        # Retrieve scans belonging to the current user.
+        cursor.execute(
+            """
+            SELECT scan_id, url, prediction,
+                   features_json, scan_time
+            FROM scan_history
+            WHERE user_id = %s
+            ORDER BY scan_time DESC, scan_id DESC
+            """,
+            (session["user_id"],)
+        )
+
+        scans = cursor.fetchall()
+
+        # Convert stored JSON back into dictionaries.
+        for scan in scans:
+
+            scan["features"] = json.loads(
+                scan["features_json"]
+            )
+
+        return render_template(
+            "history.html",
+            scans=scans
+        )
+
+    except (mysql.connector.Error, ValueError, TypeError):
+
+        app.logger.exception("Unable to retrieve scan history")
+
+        flash(
+            "Scan history is temporarily unavailable.",
+            "error"
+        )
+
+        return redirect(url_for("home"))
+
+    finally:
+
+        if cursor is not None:
+            cursor.close()
+
+        if connection is not None:
+            connection.close()
 
 
 if __name__ == "__main__":

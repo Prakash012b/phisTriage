@@ -9,7 +9,7 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
           -->
-          
+
     <!-- Homepage CSS -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='index.css') }}">
@@ -31,6 +31,10 @@
 
             {% if session.get("user_id") %}
 
+                <a href="{{ url_for('history') }}">
+                    Scan History
+                </a>
+                
                 <span class="welcome-user">
                     Welcome, {{ session.get("full_name") }}
                 </span>
