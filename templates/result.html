@@ -7,7 +7,7 @@
     <title>Scan Results - PhishTriage</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='index.css') }}">
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='result.css') }}">
@@ -15,213 +15,265 @@
 
 <body>
 
-<header>
-    <h1>PhishTriage</h1>
-    <a href="/">Back to Scanner</a>
-</header>
+    <nav class="navbar">
 
-<main>
+        <a href="{{ url_for('home') }}" class="brand">
+            PhishTriage
+        </a>
 
-    <div class="result-container">
+        <div class="nav-links">
 
-        <h2>Scan Results</h2>
+            <a href="{{ url_for('home') }}">
+                Back to Scanner
+            </a>
 
-        {% if error %}
+            {% if session.get("user_id") %}
 
-            <div class="notice error">
-                <h3>Unable to process URL</h3>
-                <p>{{ error }}</p>
-            </div>
+                <span class="welcome-user">
+                    Welcome, {{ session.get("full_name") }}
+                </span>
 
-        {% else %}
+                <form action="{{ url_for('logout') }}"
+                    method="POST"
+                    class="logout-form">
 
-            <h3>URL Analysed</h3>
+                    <input type="hidden" name="csrf_token"
+                        value="{{ csrf_token() }}">
 
-            <div class="submitted-url">
-                {{ submitted_url }}
-            </div>
-
-            <div class="notice">
-                <h3>Machine Learning Prediction</h3>
-
-                <strong>{{ prediction }}</strong>
-
-                {% if prediction == "Phishing" %}
-                    <p>
-                        The ML model Random Forest identified characteristics
-                        associated with phishing URLs. Avoid opening the link
-                        unless you can independently verify it.
-                    </p>
-                {% else %}
-                    <p>
-                        The ML model classified this URL as legitimate.
-                        This does not guarantee that the website is safe.
-                    </p>
-                {% endif %}
-            </div>
-
-
-            <!-- Individual machine learning explanations -->
-            <div class="explanation-container">
-
-                <h3>Why This Prediction?</h3>
-
-                <p>
-                    The following URL characteristics had the greatest
-                    influence on the machine learning prediction.
-                </p>
-
-                {% if explanations %}
-
-                    {% for explanation in explanations %}
-
-                        <div class="explanation-item">
-
-                            <strong>
-                                {{ explanation.feature }}
-                            </strong>
-
-                            <p>
-                                {{ explanation.message }}
-                            </p>
-
-                            {% if explanation.direction == "Phishing" %}
-
-                                <span class="prediction-phishing">
-                                    Supports phishing
-                                </span>
-
-                            {% else %}
-
-                                <span class="prediction-legitimate">
-                                    Supports legitimate
-                                </span>
-
-                            {% endif %}
-
-                        </div>
-
-                    {% endfor %}
-
-                {% else %}
-
-                    <p>
-                        Individual prediction explanations are currently
-                        unavailable.
-                    </p>
-
-                {% endif %}
-
-                <p class="explanation-note">
-                    These explanations describe the model's decision
-                    and do not guarantee that a website is safe or malicious.
-                </p>
-
-            </div>
-
-            <!-- Safety guidance available to all users -->
-            <div class="guidance-container">
-
-                <h3>What Should You Do?</h3>
-
-                <ul>
-                    {% for advice in guidance %}
-                        <li>{{ advice }}</li>
-                    {% endfor %}
-                </ul>
-
-                <p class="guidance-note">
-                    PhishTriage provides advisory information.
-                    Always verify suspicious links independently.
-                </p>
-
-            </div>
-
-
-            <!-- Recovery assistance for authenticated users -->
-            {% if session.get("user_id") and prediction == "Phishing" %}
-
-            <div class="recovery-container">
-
-                <h3>Recovery Assistance</h3>
-
-                <p>
-                    Select the situation that best describes
-                    your interaction with the suspicious link.
-                </p>
-
-                <p class="coming-soon">
-                    Coming Soon - Under Development
-                </p>
-
-                <fieldset disabled>
-
-                    <legend>Your situation</legend>
-
-                    <label>
-                        <input type="radio" name="recovery"
-                            value="not_clicked">
-                        I have not clicked the link
-                    </label>
-
-                    <label>
-                        <input type="radio" name="recovery"
-                            value="clicked">
-                        I clicked the link
-                    </label>
-
-                    <label>
-                        <input type="radio" name="recovery"
-                            value="credentials">
-                        I entered my login details
-                    </label>
-
-                    <label>
-                        <input type="radio" name="recovery"
-                            value="banking">
-                        I provided banking or payment details
-                    </label>
-
-                    <label>
-                        <input type="radio" name="recovery"
-                            value="download">
-                        I downloaded a file
-                    </label>
-
-                    <button type="button" disabled>
-                        Get Recovery Guidance
+                    <button type="submit" class="logout-button">
+                        Logout
                     </button>
 
-                </fieldset>
+                </form>
 
-            </div>
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Login</a>
+
+                <a href="{{ url_for('register') }}"
+                class="register-button">
+                    Register
+                </a>
 
             {% endif %}
 
+        </div>
 
-            <h3>Extracted URL Features</h3>
+    </nav>
 
-            <div class="features-list">
+    <main>
 
-                {% for name, value in features.items() %}
-                    <div class="feature">
-                        <span>{{ name }}</span>
-                        <strong>{{ value }}</strong>
-                    </div>
-                {% endfor %}
+        <div class="result-container">
+
+            <h2>Scan Results</h2>
+
+            {% if error %}
+
+                <div class="notice error">
+                    <h3>Unable to process URL</h3>
+                    <p>{{ error }}</p>
+                </div>
+
+            {% else %}
+
+                <h3>URL Analysed</h3>
+
+                <div class="submitted-url">
+                    {{ submitted_url }}
+                </div>
+
+                <div class="notice">
+                    <h3>Machine Learning Prediction</h3>
+
+                    <strong>{{ prediction }}</strong>
+
+                    {% if prediction == "Phishing" %}
+                        <p>
+                            The ML model Random Forest identified characteristics
+                            associated with phishing URLs. Avoid opening the link
+                            unless you can independently verify it.
+                        </p>
+                    {% else %}
+                        <p>
+                            The ML model classified this URL as legitimate.
+                            This does not guarantee that the website is safe.
+                        </p>
+                    {% endif %}
+                </div>
+
+
+                <!-- Individual machine learning explanations -->
+                <div class="explanation-container">
+
+                    <h3>Why This Prediction?</h3>
+
+                    <p>
+                        The following URL characteristics had the greatest
+                        influence on the machine learning prediction.
+                    </p>
+
+                    {% if explanations %}
+
+                        {% for explanation in explanations %}
+
+                            <div class="explanation-item">
+
+                                <strong>
+                                    {{ explanation.feature }}
+                                </strong>
+
+                                <p>
+                                    {{ explanation.message }}
+                                </p>
+
+                                {% if explanation.direction == "Phishing" %}
+
+                                    <span class="prediction-phishing">
+                                        Supports phishing
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="prediction-legitimate">
+                                        Supports legitimate
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p>
+                            Individual prediction explanations are currently
+                            unavailable.
+                        </p>
+
+                    {% endif %}
+
+                    <p class="explanation-note">
+                        These explanations describe the model's decision
+                        and do not guarantee that a website is safe or malicious.
+                    </p>
+
+                </div>
+
+                <!-- Safety guidance available to all users -->
+                <div class="guidance-container">
+
+                    <h3>What Should You Do?</h3>
+
+                    <ul>
+                        {% for advice in guidance %}
+                            <li>{{ advice }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <p class="guidance-note">
+                        PhishTriage provides advisory information.
+                        Always verify suspicious links independently.
+                    </p>
+
+                </div>
+
+
+                <!-- Recovery assistance for authenticated users -->
+                {% if session.get("user_id") and prediction == "Phishing" %}
+
+                <div class="recovery-container">
+
+                    <h3>Recovery Assistance</h3>
+
+                    <p>
+                        Select the situation that best describes
+                        your interaction with the suspicious link.
+                    </p>
+
+                    <p class="coming-soon">
+                        Coming Soon - Under Development
+                    </p>
+
+                    <fieldset disabled>
+
+                        <legend>Your situation</legend>
+
+                        <label>
+                            <input type="radio" name="recovery"
+                                value="not_clicked">
+                            I have not clicked the link
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recovery"
+                                value="clicked">
+                            I clicked the link
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recovery"
+                                value="credentials">
+                            I entered my login details
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recovery"
+                                value="banking">
+                            I provided banking or payment details
+                        </label>
+
+                        <label>
+                            <input type="radio" name="recovery"
+                                value="download">
+                            I downloaded a file
+                        </label>
+
+                        <button type="button" disabled>
+                            Get Recovery Guidance
+                        </button>
+
+                    </fieldset>
+
+                </div>
+
+                {% endif %}
+
+
+                <h3>Extracted URL Features</h3>
+
+                <div class="features-list">
+
+                    {% for name, value in features.items() %}
+                        <div class="feature">
+                            <span>{{ name }}</span>
+                            <strong>{{ value }}</strong>
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+            <div class="result-links">
+
+                <a href="{{ url_for('home') }}">
+                    Scan Another URL
+                </a>
+
+                {% if session.get("user_id") %}
+
+                    <a href="{{ url_for('history') }}">
+                        View Scan History
+                    </a>
+
+                {% endif %}
 
             </div>
 
-        {% endif %}
-
-        <div class="result-links">
-            <a href="/">Scan Another URL</a>
-            <a href="/history">View Scan History</a>
         </div>
 
-    </div>
-
-</main>
+    </main>
 
 </body>
 </html>

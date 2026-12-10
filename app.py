@@ -16,14 +16,14 @@
 
 
 #imports
-from flask import Flask, render_template, request, redirect, url_for, flash 
+from flask import Flask, render_template, request, redirect, url_for, flash, session 
 from url_features import extract_url_features
 from explain_prediction import create_explainer, explain_prediction
 from safety_guidance import get_safety_guidance
 from datetime import datetime
 from pathlib import Path
 from database import get_db_connection
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask_wtf.csrf import CSRFProtect
 
 
@@ -143,9 +143,12 @@ def register():
             # Save the new account.
             connection.commit()
 
-            flash("Account created successfully.", "success")
+            flash(
+                "Account created successfully. Please log in.",
+                "success"
+            )
 
-            return redirect(url_for("register"))
+            return redirect(url_for("login"))
 
         except mysql.connector.IntegrityError:
 
@@ -175,6 +178,98 @@ def register():
     return render_template("register.html")
 
 
+
+# User login route.
+@app.route("/login", methods=["GET", "POST"])
+def login():
+
+    # Redirect users who are already logged in.
+    if session.get("user_id"):
+        return redirect(url_for("home"))
+
+    if request.method == "POST":
+
+        # Retrieve submitted login details.
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        # Validate submitted information.
+        if not email or not password:
+            flash("Please enter your email and password.", "error")
+            return render_template("login.html")
+
+        if len(email) > 255 or len(password) > 128:
+            flash("Invalid email or password.", "error")
+            return render_template("login.html")
+
+        connection = None
+        cursor = None
+
+        try:
+            # Connect to the database.
+            connection = get_db_connection()
+
+            cursor = connection.cursor(dictionary=True)
+
+            # Find the registered user.
+            cursor.execute(
+                """
+                SELECT user_id, full_name, password_hash
+                FROM users
+                WHERE email = %s
+                """,
+                (email,)
+            )
+
+            user = cursor.fetchone()
+
+            # Verify the submitted password.
+            if user and check_password_hash(
+                user["password_hash"], password
+            ):
+
+                # Clear previous session information.
+                session.clear()
+
+                # Store authenticated user information.
+                session["user_id"] = user["user_id"]
+                session["full_name"] = user["full_name"]
+
+                flash("Login successful.", "success")
+
+                return redirect(url_for("home"))
+
+            # Use a generic error message.
+            flash("Invalid email or password.", "error")
+
+        except mysql.connector.Error:
+
+            app.logger.exception("Login database error")
+
+            flash("Login is temporarily unavailable.", "error")
+
+        finally:
+
+            # Close database resources.
+            if cursor is not None:
+                cursor.close()
+
+            if connection is not None:
+                connection.close()
+
+    return render_template("login.html")
+
+
+# User logout route.
+@app.route("/logout", methods=["POST"])
+def logout():
+
+    # Remove authenticated session information.
+    session.clear()
+
+    flash("You have been logged out.", "success")
+
+    return redirect(url_for("home"))
 
 # URL scanning route.
 # This route accepts information submitted using a POST form.
@@ -219,12 +314,13 @@ def scan():
             explanations = []
        
         # Add the successful scan to the history list.
-        scan_history.append({
-            "url": submitted_url,
-            "prediction": prediction_label,
-            "features": features,
-            "scan_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        })
+        scan_history = []
+        #scan_history.append({
+         #   "url": submitted_url,
+          #  "prediction": prediction_label,
+           # "features": features,
+            #"scan_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        #})
 
     
         # Pass the submitted URL and extracted features to the result page.
@@ -251,10 +347,13 @@ def scan():
 # Display the history of previous URL scans
 @app.route("/history")
 def history():
-    return render_template(
-        "history.html",
-        scans=scan_history
+
+    flash(
+        "Personal scan history is coming soon.",
+        "error"
     )
+
+    return redirect(url_for("home"))
 
 
 if __name__ == "__main__":

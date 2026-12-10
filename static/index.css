@@ -1,4 +1,4 @@
-body {
+        body {
             font-family: Arial, sans-serif;
             background-color: #f5f6f8;
             color: #333;
@@ -121,6 +121,110 @@ body {
         .analyse-button:hover {
             background: #194582;
         }
+
+        /* Navigation bar */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #20364d;
+            padding: 15px 25px;
+            border-radius: 6px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* Project name */
+
+        .navbar .brand {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* Navigation links */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #b8d5f0;
+        }
+
+        /* Register button */
+
+        .nav-links .register-button {
+            background: white;
+            color: #20364d;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-links .register-button:hover {
+            background: #e2e8f0;
+            color: #20364d;
+        }
+
+        /* Logged-in username */
+
+        .welcome-user {
+            color: #dce5ef;
+            font-size: 14px;
+        }
+
+        /* Logout button */
+
+        .logout-form {
+            margin: 0;
+            padding: 0;
+            display: inline;
+        }
+
+        .logout-button {
+            background: #b83d3d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #982c2c;
+        }
+
+        /* Feedback messages */
+
+        .message {
+            padding: 12px;
+            margin: 15px auto;
+            max-width: 700px;
+            border-radius: 4px;
+        }
+
+        .message.success {
+            background: #e4f5e8;
+            color: #176b32;
+        }
+
+        .message.error {
+            background: #fce8e8;
+            color: #a00000;
+        }
+
+
 
         footer {
             text-align: center;

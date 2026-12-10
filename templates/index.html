@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width">
     <title>PhishTriage - Security Scanner</title>
 
-        <!-- Shared CSS -->
+        <!-- Shared CSS 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
-
+          -->
+          
     <!-- Homepage CSS -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='index.css') }}">
@@ -17,11 +18,64 @@
 
 <body>
 
-<header>
-    <h1>PhishTriage</h1>
-    <a href="{{ url_for('register') }}">Register</a>
-    <a href="/history">Scan History</a>
-</header>
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="brand">
+            PhishTriage
+        </a>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if session.get("user_id") %}
+
+                <span class="welcome-user">
+                    Welcome, {{ session.get("full_name") }}
+                </span>
+
+                <form action="{{ url_for('logout') }}"
+                    method="POST"
+                    class="logout-form">
+
+                    <input type="hidden" name="csrf_token"
+                        value="{{ csrf_token() }}">
+
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Login</a>
+
+                <a href="{{ url_for('register') }}"
+                class="register-button">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!--Feedback message-->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
 
 <main>
 
@@ -75,9 +129,9 @@
 
         <!-- Email scanner -->
         <div id="email" class="form-panel">
-            <form action="/scan" method="POST">
+           <!-- <form action="/scan" method="POST">  -->
                 <label for="email-input">Paste email content</label>
-
+           
                 <textarea
                     id="email-input"
                     name="email"
@@ -85,7 +139,13 @@
                     required
                 ></textarea>
 
-                <button type="submit" class="analyse-button">
+                <p>
+                <strong>Under Development:</strong>
+                Email analysis will be available in a future release.
+                 </p>
+
+
+                <button type="submit" class="analyse-button" aria-disabled="true">
                     Analyse
                 </button>
             </form>
@@ -93,7 +153,7 @@
 
         <!-- Text scanner -->
         <div id="text" class="form-panel">
-            <form action="/scan" method="POST">
+            <!-- <form action="/scan" method="POST">  -->
                 <label for="text-input">Paste text message</label>
 
                 <textarea
@@ -103,7 +163,13 @@
                     required
                 ></textarea>
 
-                <button type="submit" class="analyse-button">
+                <p>
+                <strong>Under Development:</strong>
+                Text analysis will be available in a future release.
+                </p>
+
+
+                <button type="submit" class="analyse-button" aria-disabled="true">
                     Analyse
                 </button>
             </form>
@@ -117,6 +183,8 @@
 
 </main>
 
+
+<!-- Switch between scanner tabs -->
 <script>
     function showForm(formId, button) {
 
