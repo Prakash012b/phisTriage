@@ -4,3 +4,4 @@ pandas
 joblib
 shap
 mysql-connector-python
+Flask-WTF

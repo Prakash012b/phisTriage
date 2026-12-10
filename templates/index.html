@@ -19,6 +19,7 @@
 
 <header>
     <h1>PhishTriage</h1>
+    <a href="{{ url_for('register') }}">Register</a>
     <a href="/history">Scan History</a>
 </header>
 
@@ -53,6 +54,10 @@
         <div id="url" class="form-panel active">
             <form action="/scan" method="POST">
                 <label for="url-input">Enter URL to analyse</label>
+
+
+                <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
 
                 <input
                     type="text"

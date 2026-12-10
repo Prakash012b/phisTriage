@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - PhishTriage</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='auth.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>PhishTriage</h1>
+        <a href="{{ url_for('home') }}">Home</a>
+    </header>
+
+    <div class="auth-container">
+
+        <h2>Create an Account</h2>
+
+        <p>Register to save your personal scan history.</p>
+
+        <!-- Display success and error messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+        <!-- Registration form -->
+        <form action="{{ url_for('register') }}" method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="full_name">Full Name</label>
+
+            <input type="text"
+                   id="full_name"
+                   name="full_name"
+                   maxlength="100"
+                   autocomplete="name"
+                   required>
+
+            <label for="email">Email Address</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   maxlength="255"
+                   autocomplete="email"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   minlength="8"
+                   maxlength="128"
+                   autocomplete="new-password"
+                   required>
+
+            <!-- Future password strength feature -->
+            <div class="strength-bar"></div>
+
+            <small>
+                Password strength indicator - Coming Soon
+            </small>
+
+            <small>
+                Minimum 8 characters required.
+            </small>
+
+            <label for="confirm_password">
+                Confirm Password
+            </label>
+
+            <input type="password"
+                   id="confirm_password"
+                   name="confirm_password"
+                   autocomplete="new-password"
+                   required>
+
+            <button type="submit">Create Account</button>
+
+        </form>
+
+        <p class="auth-links">
+            Already have an account? Login coming soon.
+        </p>
+
+        <p class="auth-links">
+            <a href="{{ url_for('home') }}">
+                Continue as Guest
+            </a>
+        </p>
+
+    </div>
+
+</body>
+</html>

@@ -16,17 +16,35 @@
 
 
 #imports
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for, flash 
 from url_features import extract_url_features
 from explain_prediction import create_explainer, explain_prediction
 from safety_guidance import get_safety_guidance
 from datetime import datetime
 from pathlib import Path
+from database import get_db_connection
+from werkzeug.security import generate_password_hash
+from flask_wtf.csrf import CSRFProtect
+
+
 import joblib
 import pandas as pd
+import os
+import re
+import mysql.connector
 
 #Create Flask Application
 app = Flask(__name__)
+
+# Secret key is loaded from environment variables.
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+
+# Protect session cookies.
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+# Protect POST forms against CSRF.
+csrf = CSRFProtect(app)
 
 
 # Location of the trained Random Forest model.
@@ -62,6 +80,100 @@ scan_history = []
 @app.route("/")
 def home():
     return render_template("index.html")
+
+
+# User registration route.
+@app.route("/register", methods=["GET", "POST"])
+def register():
+
+    if request.method == "POST":
+
+        # Retrieve information submitted by the user.
+        full_name = request.form.get("full_name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        # Check that all fields are completed.
+        if not all([full_name, email, password, confirm_password]):
+            flash("Please complete all fields.", "error")
+            return render_template("register.html")
+
+        # Validate name and email lengths.
+        if len(full_name) > 100 or len(email) > 255:
+            flash("Name or email is too long.", "error")
+            return render_template("register.html")
+
+        # Perform basic email format validation.
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            flash("Please enter a valid email address.", "error")
+            return render_template("register.html")
+
+        # Validate password length.
+        if not 8 <= len(password) <= 128:
+            flash("Password must contain 8 to 128 characters.", "error")
+            return render_template("register.html")
+
+        # Check that both passwords match.
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return render_template("register.html")
+
+        # Generate a secure password hash.
+        password_hash = generate_password_hash(password)
+
+        connection = None
+        cursor = None
+
+        try:
+            # Connect to the MySQL database.
+            connection = get_db_connection()
+            cursor = connection.cursor()
+
+            # Insert the registered user using parameters.
+            cursor.execute(
+                """
+                INSERT INTO users
+                (full_name, email, password_hash)
+                VALUES (%s, %s, %s)
+                """,
+                (full_name, email, password_hash)
+            )
+
+            # Save the new account.
+            connection.commit()
+
+            flash("Account created successfully.", "success")
+
+            return redirect(url_for("register"))
+
+        except mysql.connector.IntegrityError:
+
+            if connection is not None:
+                connection.rollback()
+
+            flash("An account with this email already exists.", "error")
+
+        except mysql.connector.Error:
+
+            if connection is not None:
+                connection.rollback()
+
+            app.logger.exception("Registration database error")
+
+            flash("Registration is temporarily unavailable.", "error")
+
+        finally:
+
+            # Close database resources.
+            if cursor is not None:
+                cursor.close()
+
+            if connection is not None:
+                connection.close()
+
+    return render_template("register.html")
+
 
 
 # URL scanning route.
