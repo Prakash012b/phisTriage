@@ -15,6 +15,12 @@
 # To run the preparation script "python prepare_url_dataset.py"
 
 
+# For all Testing
+# docker compose exec web python -m tests.test_database
+# docker compose exec web python -m tests.test_explanation
+# docker compose exec web python -m tests.test_safety_guidance
+# docker compose exec web python -m tests.test_prototype
+
 #imports
 from flask import Flask, render_template, request, redirect, url_for, flash, session 
 from url_features import extract_url_features
