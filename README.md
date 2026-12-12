@@ -6,62 +6,86 @@ PhishTriage is a final-year BSc Computing project exploring an explainable machi
 
 The aim is to help non-technical users assess suspicious URLs, understand the indicators behind a prediction, and receive practical guidance on what to do next.
 
-## Planned technologies
+# Technologies Used
 
 Python and Flask
 
-HTML, CSS, Bootstrap and JavaScript
+HTML, CSS and JavaScript
 
-pandas, NumPy and scikit-learn
+Scikit-learn and SHAP
 
-SQLite for local application data when needed
+MySQL
 
-Git and GitHub for version control
+Docker and Docker Compose
 
-Planned development stages
+# How to Run the Project
 
-Build the basic web application.
+# 1. Prerequisites
 
-Implement URL feature extraction.
+ Install Docker Desktop and ensure it is running.
 
-Train and evaluate machine-learning models.
+# 2. Download the Project
 
-Explain predictions in understandable language.
+Clone the GitHub repository or download it as a ZIP file and extract it.
 
-Add practical response guidance.
+Open the project folder in VS Code.
 
-Test and evaluate the completed application.
+# 3. Environment Configuration
 
-Project status
+Copy the .env.example file and rename the copy to .env.
 
-Initial setup and development.
+Configure the required database passwords and application secret key.
 
-
-
-## Model Integration
-
-The trained Random Forest model is used by the Flask application to classify submitted URLs.
-
-The model is stored locally as:
+# Ensure the trained model is available at:
 
 artifacts/phishtriage_model.joblib
 
-The binary model file is excluded from GitHub under the current repository configuration.
+# 4. Start the Application
 
-# To recreate the model:
+Open the terminal in the project folder and run:
 
-- Install the project dependencies.
+docker compose up --build -d
 
-- Obtain the original dataset and place it in the required data directory.
+Open the application in your browser:
 
-- Run python prepare_url_dataset.py.
+http://localhost:5000
 
-- Run python train_models.py.
+# 5. Run Automated Tests (Optional)
 
-- Confirm that the trained model exists in the artifacts directory.
+docker compose exec web python -m unittest tests.test_prototype -v
 
-- Run docker compose up --build.
+# 6. Stop the Application
 
-The Docker configuration includes the required trained model files while excluding the training datasets.
+docker compose down
 
-The model uses 12 URL-based features and returns a phishing or legitimate classification. Predictions should not be interpreted as guarantees of website safety.
+## Current Functionality
+
+URL phishing detection
+
+Machine learning classification using Random Forest
+
+SHAP prediction explanations
+
+Cybersecurity safety guidance
+
+User registration, login and logout
+
+Persistent personal scan history
+
+Guest URL analysis
+
+## Model Performance
+
+Dataset: 100,871 URL records
+
+Accuracy: 99.71%
+
+Phishing F1-score: 99.77%
+
+## Future Development
+
+Email and SMS phishing detection, interactive recovery assistance and account management.
+
+## Disclaimer
+
+This application is an academic prototype. Machine learning predictions do not guarantee website safety.
